@@ -23,3 +23,8 @@ pnpm-debug.log*
 
 # full-res photo originals (optimized into public/photos via npm run optimize:photos)
 photos-src/
+
+# trip-prep drafts for places not yet visited — local-only, never a live entry
+# (honors the "no backlog / every entry is a real visit" founding rule). Lifted
+# into src/places/<slug>.ts ONLY after an actual visit.
+docs/drafts/
