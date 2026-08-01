@@ -6,6 +6,9 @@ describe('driveLine', () => {
     expect(driveLine(37)).toBe('drove 37 km')
     expect(driveLine(500)).toBe('drove 500 km')
   })
+  it('renders an in-city spot as just "local"', () => {
+    expect(driveLine('local')).toBe('local')
+  })
 })
 
 describe('visitLine', () => {

@@ -1,7 +1,9 @@
 // Small display helpers. Kept pure and tiny so they're trivially testable.
 
-/** "drove 450 km" — the privacy-safe distance line. */
-export function driveLine(km: number): string {
+/** "drove 450 km" — the privacy-safe distance line. `'local'` for in-city spots
+ *  that aren't a drive at all (rendered as just "local"). */
+export function driveLine(km: number | 'local'): string {
+  if (km === 'local') return 'local'
   return `drove ${km.toLocaleString('en-CA')} km`
 }
 

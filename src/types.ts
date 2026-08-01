@@ -29,8 +29,9 @@ export interface PlaceEntry {
 
   /** Proof you actually went — ISO date (YYYY-MM-DD). No visit, no entry. */
   visitedOn: string
-  /** The drive, rounded to generalise your starting point. e.g. 37 → "drove 37 km". */
-  driveKm: number
+  /** The drive, rounded to generalise your starting point. e.g. 37 → "drove 37 km".
+   *  `'local'` for an in-city spot that isn't really a drive (renders as "local"). */
+  driveKm: number | 'local'
 
   /** The tier — see Verdict. Rendered as words. */
   verdict: Verdict
