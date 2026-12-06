@@ -10,7 +10,6 @@ import { nextPhotoIndex } from '../lib/gallery'
 // lightbox library, matching the house "own your dependencies" habit.
 export function PhotoGallery({ photos }: { photos: PlacePhoto[] }) {
   const [openAt, setOpenAt] = useState<number | null>(null)
-  if (photos.length === 0) return null
 
   const openable = (i: number) => Boolean(photos[i]?.src)
   const open = (i: number) => openable(i) && setOpenAt(i)
@@ -36,6 +35,11 @@ export function PhotoGallery({ photos }: { photos: PlacePhoto[] }) {
       document.body.style.overflow = ''
     }
   }, [openAt, close, step])
+
+  // ⚠️ The empty check comes AFTER every hook (2026-12-06, the first `npm run lint` that could actually run): it used
+  // to sit above them, so moving from a place with no photos to one with photos (React Router keeps this component
+  // mounted) changed the hook count and crashed the page.
+  if (photos.length === 0) return null
 
   const [hero, ...thumbs] = photos
 
