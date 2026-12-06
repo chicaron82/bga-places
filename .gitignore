@@ -28,3 +28,7 @@ photos-src/
 # (honors the "no backlog / every entry is a real visit" founding rule). Lifted
 # into src/places/<slug>.ts ONLY after an actual visit.
 docs/drafts/
+
+# The ticket inbox (docs/*.md + month archives) stays local, the kitchen-wide convention (FG, nanays, RP, …).
+# This repo is PUBLIC, so the inbox must never be committed by accident (2026-12-06).
+docs/
